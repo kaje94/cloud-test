@@ -16,7 +16,9 @@ def _env(name: str, default: str | None = None) -> str:
 @dataclass(frozen=True)
 class Config:
     anthropic_api_key: str
+    anthropic_url: str | None
     mcp_url: str
+    mcp_api_key: str | None
     model: str
     max_tokens: int
 
@@ -27,7 +29,11 @@ class Config:
             raise RuntimeError("MAX_TOKENS must be a positive whole number")
         return cls(
             anthropic_api_key=_env("ANTHROPIC_API_KEY"),
+            # Set by a Choreo Cloud LLM binding; unset, the SDK calls Anthropic directly.
+            anthropic_url=os.environ.get("ANTHROPIC_URL") or None,
             mcp_url=_env("MCP_URL", "http://localhost:9090/mcp"),
+            # Set by a Choreo Cloud MCP binding; the MCP proxy wants it in X-API-Key.
+            mcp_api_key=os.environ.get("MCP_API_KEY") or None,
             model=_env("MODEL", "claude-sonnet-5-5"),
             max_tokens=int(max_tokens),
         )

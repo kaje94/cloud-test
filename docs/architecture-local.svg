@@ -26,7 +26,7 @@
 
   <rect class="lb" x="310" y="70" width="210" height="92" rx="6"/>
   <text class="lt" x="324" y="94">agent/ (Python)</text>
-  <text class="lm" x="324" y="114">127.0.0.1:8080</text>
+  <text class="lm" x="324" y="114">localhost:8000</text>
   <text class="ls" x="324" y="132">Strands Agents, FastAPI</text>
   <text class="ls" x="324" y="150">python main.py</text>
 

@@ -21,12 +21,18 @@ You help them check their IT tickets, open new ones and find out about known out
 
 
 def create_mcp_client(cfg: Config) -> MCPClient:
-    return MCPClient(lambda: streamablehttp_client(cfg.mcp_url))
+    headers = {"X-API-Key": cfg.mcp_api_key} if cfg.mcp_api_key else None
+    return MCPClient(lambda: streamablehttp_client(cfg.mcp_url, headers=headers))
 
 
 def build_agent(cfg: Config, tools: list) -> Agent:
+    client_args = {"api_key": cfg.anthropic_api_key}
+    if cfg.anthropic_url:
+        # Choreo AI gateway: the SDK appends /v1/messages, and the gateway reads API-Key.
+        client_args["base_url"] = cfg.anthropic_url.rstrip("/").removesuffix("/v1")
+        client_args["default_headers"] = {"API-Key": cfg.anthropic_api_key}
     model = AnthropicModel(
-        client_args={"api_key": cfg.anthropic_api_key},
+        client_args=client_args,
         model_id=cfg.model,
         max_tokens=cfg.max_tokens,
     )
