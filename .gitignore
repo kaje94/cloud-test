@@ -1,0 +1,15 @@
+# Secrets
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Ballerina
+target/
+# Local bal 2201.13.5 would lock older modules than the 2201.14.1 distribution the package names.
+mcp-server/Dependencies.toml
+
+.DS_Store
