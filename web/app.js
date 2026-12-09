@@ -1,6 +1,6 @@
 // The local agent. Override with ?agent=http://host:port
 const AGENT_URL = new URLSearchParams(location.search).get("agent") || "http://localhost:8080";
-const sessionId = crypto.randomUUID();
+const conversationId = crypto.randomUUID();
 
 const log = document.getElementById("log");
 const form = document.getElementById("form");
@@ -25,13 +25,13 @@ form.addEventListener("submit", async (event) => {
   const pending = add("agent pending", "Thinking...");
   form.querySelector("button").disabled = true;
   try {
-    const res = await fetch(`${AGENT_URL}/chat`, {
+    const res = await fetch(`${AGENT_URL}/ask`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, session_id: sessionId }),
+      body: JSON.stringify({ question: message, conversation_id: conversationId }),
     });
     const body = await res.json().catch(() => ({}));
-    pending.textContent = res.ok ? body.response : `Error ${res.status}: ${body.detail || res.statusText}`;
+    pending.textContent = res.ok ? body.answer : `Error ${res.status}: ${body.detail || res.statusText}`;
     pending.className = res.ok ? "agent" : "agent error";
   } catch (err) {
     pending.textContent = `Cannot reach the agent at ${AGENT_URL}`;

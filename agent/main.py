@@ -21,7 +21,7 @@ log = logging.getLogger("helpdesk-agent")
 
 CONFIG = Config.from_env()
 
-# Demo-grade memory: one agent per session_id, lost on restart.
+# Demo-grade memory: one agent per conversation_id, lost on restart.
 MAX_SESSIONS = 100
 SESSIONS: "OrderedDict[str, Agent]" = OrderedDict()
 _lock = threading.Lock()
@@ -50,26 +50,25 @@ app.add_middleware(
 )
 
 
-class ChatRequest(BaseModel):
-    message: str = Field(max_length=4000)
-    session_id: str | None = Field(default=None, max_length=128)
+class AskRequest(BaseModel):
+    question: str = Field(max_length=4000)
+    conversation_id: str | None = Field(default=None, max_length=128)
 
 
-class ChatResponse(BaseModel):
-    response: str
-    session_id: str
+class AskResponse(BaseModel):
+    answer: str
 
 
-def _agent_for(session_id: str) -> Agent:
+def _agent_for(conversation_id: str) -> Agent:
     with _lock:
-        agent = SESSIONS.get(session_id)
+        agent = SESSIONS.get(conversation_id)
         if agent is None:
             agent = build_agent(CONFIG, app.state.tools)
-            SESSIONS[session_id] = agent
+            SESSIONS[conversation_id] = agent
             while len(SESSIONS) > MAX_SESSIONS:
                 SESSIONS.popitem(last=False)
         else:
-            SESSIONS.move_to_end(session_id)
+            SESSIONS.move_to_end(conversation_id)
         return agent
 
 
@@ -78,17 +77,17 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.post("/chat", response_model=ChatResponse)
-def chat(req: ChatRequest) -> ChatResponse:
-    if not req.message.strip():
-        raise HTTPException(status_code=400, detail="message must not be empty")
-    session_id = req.session_id or str(uuid.uuid4())
+@app.post("/ask", response_model=AskResponse)
+def ask(req: AskRequest) -> AskResponse:
+    if not req.question.strip():
+        raise HTTPException(status_code=400, detail="question must not be empty")
+    conversation_id = req.conversation_id or str(uuid.uuid4())
     try:
-        result = _agent_for(session_id)(req.message)
+        result = _agent_for(conversation_id)(req.question)
     except Exception as exc:
         log.exception("agent invocation failed")
         raise HTTPException(status_code=500, detail="agent invocation failed") from exc
-    return ChatResponse(response=str(result), session_id=session_id)
+    return AskResponse(answer=str(result))
 
 
 if __name__ == "__main__":

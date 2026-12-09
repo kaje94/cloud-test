@@ -5,7 +5,7 @@ An IT helpdesk assistant that runs on a laptop. Three parts:
 | Folder | What | Runs on |
 |---|---|---|
 | `mcp-server/` | Ballerina MCP server with four tools over in-memory data: `list_my_tickets`, `get_ticket`, `create_ticket`, `list_known_outages` | `http://localhost:9090/mcp` |
-| `agent/` | Python agent (Strands Agents, Claude) that uses the MCP tools, with a `POST /chat` API | `http://localhost:8080` |
+| `agent/` | Python agent (Strands Agents, Claude) that uses the MCP tools, with a `POST /ask` API | `http://localhost:8080` |
 | `web/` | Static chat page that calls the agent | `http://localhost:3000` |
 
 ## Prerequisites
@@ -42,11 +42,11 @@ Start each in its own terminal, in this order.
 
 Open http://localhost:3000 and ask "What tickets do I have open?" or "The VPN keeps dropping".
 
-## Chat API
+## Ask API
 
 ```sh
-curl -s localhost:8080/chat -H 'Content-Type: application/json' \
-  -d '{"message": "What tickets do I have open?", "session_id": "demo"}'
+curl -s localhost:8080/ask -H 'Content-Type: application/json' \
+  -d '{"question": "What tickets do I have open?", "conversation_id": "demo"}'
 ```
 
-Returns `{"response": "...", "session_id": "demo"}`. Reuse a `session_id` to continue a conversation.
+Returns `{"answer": "..."}`. Reuse a `conversation_id` to continue a conversation.
