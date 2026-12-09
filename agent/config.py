@@ -19,6 +19,9 @@ class Config:
     mcp_url: str
     model: str
     max_tokens: int
+    # Set by Choreo's LLM and MCP bindings; unset locally.
+    anthropic_url: str | None = None
+    mcp_api_key: str | None = None
 
     @classmethod
     def from_env(cls) -> "Config":
@@ -30,4 +33,7 @@ class Config:
             mcp_url=_env("MCP_URL", "http://localhost:9090/mcp"),
             model=_env("MODEL", "claude-sonnet-5-5"),
             max_tokens=int(max_tokens),
+            # The Anthropic SDK adds /v1/messages itself.
+            anthropic_url=(os.environ.get("ANTHROPIC_URL") or "").rstrip("/").removesuffix("/v1") or None,
+            mcp_api_key=os.environ.get("MCP_API_KEY") or None,
         )

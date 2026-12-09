@@ -1,5 +1,5 @@
 // The local agent. Override with ?agent=http://host:port
-const AGENT_URL = new URLSearchParams(location.search).get("agent") || "http://localhost:8080";
+const AGENT_URL = new URLSearchParams(location.search).get("agent") || "http://localhost:8000";
 const conversationId = crypto.randomUUID();
 
 const log = document.getElementById("log");
