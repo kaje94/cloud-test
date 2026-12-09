@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>IT helpdesk agent running on a laptop</title>
+  <defs>
+    <marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c1917"/></marker>
+  </defs>
+  <style>
+    .lz { fill: none; stroke: #2563eb; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .lzt { fill: #2563eb; font-size: 13px; font-weight: 600; }
+    .lb { fill: #ffffff; stroke: #1c1917; stroke-width: 1.2; }
+    .lx { fill: #f5f5f4; stroke: #78716c; stroke-width: 1.2; }
+    .lt { fill: #1c1917; font-size: 14px; font-weight: 600; }
+    .ls { fill: #57534e; font-size: 12px; }
+    .lm { fill: #57534e; font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .le { stroke: #1c1917; stroke-width: 1.3; fill: none; }
+    .ll { fill: #44403c; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+  <rect x="0" y="0" width="960" height="390" fill="#fafaf9"/>
+
+  <rect class="lz" x="12" y="20" width="700" height="350" rx="10"/>
+  <text class="lzt" x="28" y="44">Laptop</text>
+
+  <rect class="lb" x="40" y="70" width="190" height="74" rx="6"/>
+  <text class="lt" x="54" y="94">Browser</text>
+  <text class="lm" x="54" y="114">localhost:3000</text>
+  <text class="ls" x="54" y="132">web/, python -m http.server</text>
+
+  <rect class="lb" x="310" y="70" width="210" height="92" rx="6"/>
+  <text class="lt" x="324" y="94">agent/ (Python)</text>
+  <text class="lm" x="324" y="114">127.0.0.1:8080</text>
+  <text class="ls" x="324" y="132">Strands Agents, FastAPI</text>
+  <text class="ls" x="324" y="150">python main.py</text>
+
+  <rect class="lb" x="310" y="240" width="210" height="100" rx="6"/>
+  <text class="lt" x="324" y="264">mcp-server/ (Ballerina)</text>
+  <text class="lm" x="324" y="284">localhost:9090/mcp</text>
+  <text class="ls" x="324" y="302">bal run</text>
+  <text class="ls" x="324" y="320">tickets held in memory</text>
+
+  <text class="ls" x="548" y="262" font-weight="600">MCP tools</text>
+  <text class="lm" x="548" y="282">list_my_tickets</text>
+  <text class="lm" x="548" y="300">get_ticket</text>
+  <text class="lm" x="548" y="318">create_ticket</text>
+  <text class="lm" x="548" y="336">list_known_outages</text>
+
+  <rect class="lx" x="760" y="70" width="180" height="74" rx="6"/>
+  <text class="lt" x="774" y="94">Anthropic API</text>
+  <text class="lm" x="774" y="114">api.anthropic.com</text>
+  <text class="ls" x="774" y="132">Claude</text>
+
+  <path class="le" d="M230,107 L308,107" marker-end="url(#la)"/>
+  <text class="ll" x="238" y="99">POST /ask</text>
+
+  <path class="le" d="M415,162 L415,238" marker-end="url(#la)"/>
+  <text class="ll" x="423" y="198">MCP_URL</text>
+  <text class="ll" x="423" y="212">streamable HTTP</text>
+
+  <path class="le" d="M520,107 L758,107" marker-end="url(#la)"/>
+  <text class="ll" x="530" y="99">ANTHROPIC_API_KEY</text>
+  <text class="ll" x="530" y="125">from agent/.env</text>
+</svg>

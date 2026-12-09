@@ -1,5 +1,7 @@
 # IT Helpdesk agent
 
+![Browser chat on port 3000 calls the Python agent's POST /ask on port 8080, which uses Claude and the Ballerina MCP server's tools on port 9090.](docs/architecture-local.svg)
+
 An IT helpdesk assistant that runs on a laptop. Three parts:
 
 | Folder | What | Runs on |
