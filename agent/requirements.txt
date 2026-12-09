@@ -6,3 +6,6 @@ fastapi==0.139.0
 uvicorn[standard]==0.47.0
 pydantic==2.13.4
 python-dotenv==1.1.1
+
+# strands-agents pulls wrapt 2, which Choreo Cloud tracing cannot use.
+wrapt==1.17.3
