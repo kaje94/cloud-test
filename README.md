@@ -16,7 +16,18 @@ An IT helpdesk assistant that runs on a laptop. Three parts:
 
 ## Run locally
 
-Start each in its own terminal, in this order.
+Set the key once: `cp agent/.env.example agent/.env`, then set `ANTHROPIC_API_KEY` in `agent/.env`.
+
+Run everything at once:
+
+```sh
+make run
+```
+
+It creates the agent's virtualenv on the first run, starts the MCP server, waits for it, then starts the agent and
+the web chat. Ctrl+C stops all three.
+
+Or start each in its own terminal, in this order.
 
 1. MCP server:
 
