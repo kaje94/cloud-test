@@ -36,7 +36,7 @@ No secrets are set by hand: the Anthropic key lives in the LLM provider.
 4. **Deploy the MCP integration** to development.
    **Done when** its deployment is active and its MCP proxy is `Deployed` in development.
 5. **Bind the MCP proxy.**
-   `choreo am agent mcp create test-demo-cli-3-agent --name MCP --proxy <helpdesk-mcp proxy id>`
+   `choreo am agent mcp create test-demo-cli-3-agent --name MCP --proxy mcp-helpdesk-mcp-a8ce-mcp-1d44da93`
    **Done when** the agent lists the `MCP` binding.
 6. **Redeploy the agent** so it picks up both bindings.
    **Done when** `needsDeploy` is false and `choreo am agent chat test-demo-cli-3-agent` answers "What tickets do I have
