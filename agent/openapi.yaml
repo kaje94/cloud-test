@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: IT Helpdesk Agent
+  version: 0.1.0
+  description: Ask the IT helpdesk agent about your tickets and known outages, or have it open a ticket.
+paths:
+  /ask:
+    post:
+      summary: Ask the helpdesk agent a question
+      operationId: ask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+            example:
+              question: What are my open tickets?
+      responses:
+        '200':
+          description: The agent's answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskResponse'
+        '400':
+          description: The question is empty
+        '422':
+          description: The request body is not valid
+        '500':
+          description: The agent failed to answer
+        '503':
+          description: The agent is not ready (LLM or MCP binding missing, or the MCP server is unreachable)
+  /health:
+    get:
+      summary: Liveness check
+      operationId: health
+      responses:
+        '200':
+          description: The agent is running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+components:
+  schemas:
+    AskRequest:
+      type: object
+      required: [question]
+      properties:
+        question:
+          type: string
+          maxLength: 4000
+        conversation_id:
+          type: string
+          maxLength: 128
+          description: Send the same id to continue a conversation. Omit it to start a new one.
+    AskResponse:
+      type: object
+      required: [answer]
+      properties:
+        answer:
+          type: string
