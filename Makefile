@@ -17,7 +17,7 @@ run: setup
 		kill -0 $$bal_pid 2>/dev/null || { echo "The MCP server stopped."; exit 1; }; \
 		sleep 1; \
 	done; \
-	(cd agent && .venv/bin/python main.py) & \
+	(cd agent && HOST=127.0.0.1 .venv/bin/python main.py) & \
 	(cd web && $(PYTHON) -m http.server 3000 --bind 127.0.0.1) & \
 	echo "Web chat: http://localhost:3000"; \
 	wait
